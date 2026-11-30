@@ -107,49 +107,29 @@ export default function HeroSection() {
       ref={sectionRef}
       id="hero"
       className="relative w-full overflow-hidden"
-      style={{ height: '100vh', minHeight: '100vh', background: '#050505' }}
+      style={{ width: '100%', height: 'min(100vh, 56.25vw)', minHeight: '420px', background: '#050505', position: 'relative' }}
     >
-      {/* ── Background: Night Supra photograph ── */}
-      <div ref={bgImageRef} className="absolute inset-0 z-0" style={{ animation: 'sg-ken-burns 20s ease-in-out infinite alternate', willChange: 'transform' }}>
+      {/* ── Background: Holiday Special ── */}
+      <div ref={bgImageRef} className="absolute inset-0 z-0">
         <img
-          src="/brand/sg-fall-collection.png"
-          alt="Swift Goods — Holiday Collection"
+          src="/brand/sg-holiday-special.png"
+          alt="Swift Goods — Holiday Special"
           fetchPriority="high"
           decoding="async"
           style={{
             position: 'absolute', inset: 0, width: '100%', height: '100%',
-            objectFit: 'cover',
-            filter: 'brightness(0.7) contrast(1.15) saturate(1.1)',
+            objectFit: 'contain',
+            objectPosition: 'center center',
           }}
         />
       </div>
 
-      {/* ── Radial dark vignette ── */}
-      <div
-        className="absolute inset-0 z-[1] pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse at 50% 40%, transparent 0%, rgba(5,5,5,0.25) 30%, rgba(5,5,5,0.6) 55%, rgba(5,5,5,0.92) 85%, #050505 100%)',
-        }}
-      />
+      {/* ── Light bottom vignette to blend into page ── */}
+      <div className="absolute inset-0 z-[1] pointer-events-none" style={{ background: 'linear-gradient(to bottom, transparent 55%, rgba(5,5,5,0.5) 80%, #050505 100%)' }} />
 
-      {/* ── Top edge gradient ── */}
-      <div
-        className="absolute top-0 left-0 right-0 z-[2] pointer-events-none"
-        style={{
-          height: '25vh',
-          background: 'linear-gradient(to bottom, rgba(5,5,5,0.6), transparent)',
-        }}
-      />
 
-      {/* ── Bottom fade to page background ── */}
-      <div
-        className="absolute bottom-0 left-0 right-0 z-[2] pointer-events-none"
-        style={{
-          height: '35vh',
-          background: 'linear-gradient(to bottom, transparent 0%, rgba(5,5,5,0.6) 40%, #050505 100%)',
-        }}
-      />
+
+
 
       {/* ── Subtle film grain texture ── */}
       <div
@@ -269,14 +249,14 @@ export default function HeroSection() {
         </span>
       </div>
 
-      {/* ── Content layer ── */}
-      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6">
+      {/* ── Content layer: CTAs pinned to bottom ── */}
+      <div className="absolute inset-0 z-10 flex flex-col items-end justify-end px-6 pb-10">
         <div className="text-center max-w-5xl mx-auto w-full">
 
-          {/* Brand label */}
+          {/* Brand label — hidden: image has built-in Swift Goods branding */}
           <div
             ref={labelRef}
-            className="opacity-0 mb-10 flex items-center justify-center gap-5"
+            style={{ display: 'none' }}
           >
             <span
               className="block h-px flex-shrink-0"
@@ -306,10 +286,11 @@ export default function HeroSection() {
             />
           </div>
 
-          {/* Headline — character-by-character reveal */}
+          {/* Headline — hidden: image has "HOLIDAY SPECIAL" built in */}
           <h1
             ref={headingRef}
             className="leading-none uppercase select-none mb-8"
+            style={{ display: 'none' }}
             style={{
               fontFamily: 'var(--font-impact, "Bebas Neue", sans-serif)',
               fontSize: 'clamp(2.6rem, 11vw, 10rem)',
@@ -349,10 +330,11 @@ export default function HeroSection() {
             </div>
           </h1>
 
-          {/* Subtitle */}
+          {/* Subtitle — hidden */}
           <p
             ref={subtitleRef}
             className="opacity-0 mb-14 max-w-lg mx-auto leading-relaxed"
+            style={{ display: 'none' }}
             style={{
               fontFamily: 'var(--font-display, "Cormorant Garamond", serif)',
               fontSize: 'clamp(1.05rem, 2vw, 1.4rem)',
@@ -364,10 +346,10 @@ export default function HeroSection() {
             Refined for the season. Gift the standard. The Holiday Collection is here.
           </p>
 
-          {/* Brand tagline */}
+          {/* Brand tagline — hidden */}
           <div
             ref={taglineRef}
-            style={{
+            style={{ display: 'none', 
               fontFamily: 'var(--font-body, Inter, sans-serif)',
               fontSize: '0.6rem',
               letterSpacing: '0.5em',
