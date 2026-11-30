@@ -23,24 +23,47 @@ interface HolidayArrivalsProps {
 }
 
 const SNOWFLAKES = [
-  { left: '4%',  size: 10, delay: '0s',    dur: '12s', drift: '30px',  opacity: 0.12 },
-  { left: '10%', size: 7,  delay: '2.5s',  dur: '10s', drift: '-25px', opacity: 0.08 },
-  { left: '16%', size: 12, delay: '5.0s',  dur: '14s', drift: '45px',  opacity: 0.1  },
-  { left: '23%', size: 6,  delay: '1.0s',  dur: '11s', drift: '-35px', opacity: 0.07 },
-  { left: '30%', size: 9,  delay: '7.5s',  dur: '13s', drift: '20px',  opacity: 0.1  },
-  { left: '37%', size: 7,  delay: '3.5s',  dur: '10s', drift: '-40px', opacity: 0.08 },
-  { left: '44%', size: 11, delay: '0.5s',  dur: '15s', drift: '50px',  opacity: 0.09 },
-  { left: '51%', size: 6,  delay: '6.0s',  dur: '11s', drift: '-20px', opacity: 0.07 },
-  { left: '58%', size: 8,  delay: '2.0s',  dur: '12s', drift: '35px',  opacity: 0.1  },
-  { left: '65%', size: 10, delay: '4.5s',  dur: '13s', drift: '-45px', opacity: 0.08 },
-  { left: '72%', size: 7,  delay: '1.5s',  dur: '10s', drift: '25px',  opacity: 0.1  },
-  { left: '78%', size: 12, delay: '8.0s',  dur: '14s', drift: '-30px', opacity: 0.09 },
-  { left: '84%', size: 6,  delay: '3.0s',  dur: '11s', drift: '40px',  opacity: 0.07 },
-  { left: '90%', size: 9,  delay: '6.5s',  dur: '12s', drift: '-50px', opacity: 0.1  },
-  { left: '96%', size: 7,  delay: '0.8s',  dur: '13s', drift: '30px',  opacity: 0.08 },
-  { left: '19%', size: 5,  delay: '9.0s',  dur: '10s', drift: '-20px', opacity: 0.06 },
-  { left: '55%', size: 8,  delay: '4.0s',  dur: '14s', drift: '45px',  opacity: 0.09 },
-  { left: '87%', size: 5,  delay: '7.0s',  dur: '11s', drift: '-35px', opacity: 0.07 },
+  // ── Layer 1: large white flakes (front layer) ──
+  { left: '3%',  size: 16, delay: '0s',    dur: '10s', drift: '35px',  opacity: 0.32, color: '#ffffff' },
+  { left: '11%', size: 13, delay: '2.5s',  dur: '9s',  drift: '-30px', opacity: 0.28, color: '#ffffff' },
+  { left: '19%', size: 15, delay: '5.0s',  dur: '11s', drift: '50px',  opacity: 0.3,  color: '#ffffff' },
+  { left: '28%', size: 12, delay: '1.0s',  dur: '10s', drift: '-40px', opacity: 0.26, color: '#ffffff' },
+  { left: '36%', size: 14, delay: '7.5s',  dur: '12s', drift: '25px',  opacity: 0.3,  color: '#ffffff' },
+  { left: '44%', size: 13, delay: '3.5s',  dur: '9s',  drift: '-45px', opacity: 0.28, color: '#ffffff' },
+  { left: '53%', size: 15, delay: '0.5s',  dur: '11s', drift: '55px',  opacity: 0.3,  color: '#ffffff' },
+  { left: '61%', size: 11, delay: '6.0s',  dur: '10s', drift: '-25px', opacity: 0.26, color: '#ffffff' },
+  { left: '69%', size: 14, delay: '2.0s',  dur: '11s', drift: '40px',  opacity: 0.3,  color: '#ffffff' },
+  { left: '77%', size: 12, delay: '4.5s',  dur: '10s', drift: '-50px', opacity: 0.28, color: '#ffffff' },
+  { left: '85%', size: 15, delay: '1.5s',  dur: '9s',  drift: '30px',  opacity: 0.3,  color: '#ffffff' },
+  { left: '93%', size: 13, delay: '8.0s',  dur: '12s', drift: '-35px', opacity: 0.26, color: '#ffffff' },
+  // ── Layer 2: medium white flakes ──
+  { left: '7%',  size: 9,  delay: '3.0s',  dur: '13s', drift: '45px',  opacity: 0.22, color: '#ffffff' },
+  { left: '15%', size: 7,  delay: '0.8s',  dur: '11s', drift: '-20px', opacity: 0.18, color: '#ffffff' },
+  { left: '24%', size: 8,  delay: '5.5s',  dur: '12s', drift: '30px',  opacity: 0.2,  color: '#ffffff' },
+  { left: '33%', size: 10, delay: '9.0s',  dur: '14s', drift: '-55px', opacity: 0.22, color: '#ffffff' },
+  { left: '41%', size: 7,  delay: '4.0s',  dur: '11s', drift: '20px',  opacity: 0.18, color: '#ffffff' },
+  { left: '49%', size: 9,  delay: '1.8s',  dur: '13s', drift: '-35px', opacity: 0.2,  color: '#ffffff' },
+  { left: '57%', size: 8,  delay: '7.0s',  dur: '12s', drift: '50px',  opacity: 0.22, color: '#ffffff' },
+  { left: '66%', size: 10, delay: '3.3s',  dur: '11s', drift: '-25px', opacity: 0.2,  color: '#ffffff' },
+  { left: '74%', size: 7,  delay: '6.5s',  dur: '14s', drift: '35px',  opacity: 0.18, color: '#ffffff' },
+  { left: '82%', size: 9,  delay: '2.2s',  dur: '12s', drift: '-45px', opacity: 0.22, color: '#ffffff' },
+  { left: '90%', size: 8,  delay: '4.8s',  dur: '13s', drift: '25px',  opacity: 0.2,  color: '#ffffff' },
+  { left: '97%', size: 7,  delay: '0.3s',  dur: '11s', drift: '-30px', opacity: 0.18, color: '#ffffff' },
+  // ── Layer 3: crimson-tinted flakes (mixed in for holiday glow) ──
+  { left: '6%',  size: 11, delay: '4.2s',  dur: '10s', drift: '-40px', opacity: 0.35, color: '#ff6666' },
+  { left: '20%', size: 8,  delay: '1.6s',  dur: '12s', drift: '30px',  opacity: 0.28, color: '#cc3333' },
+  { left: '34%', size: 13, delay: '6.8s',  dur: '11s', drift: '-20px', opacity: 0.32, color: '#ff4444' },
+  { left: '48%', size: 9,  delay: '2.9s',  dur: '10s', drift: '45px',  opacity: 0.3,  color: '#cc2222' },
+  { left: '62%', size: 12, delay: '5.3s',  dur: '13s', drift: '-50px', opacity: 0.35, color: '#ff5555' },
+  { left: '75%', size: 8,  delay: '0.6s',  dur: '11s', drift: '25px',  opacity: 0.28, color: '#dd3333' },
+  { left: '88%', size: 11, delay: '8.5s',  dur: '10s', drift: '-35px', opacity: 0.32, color: '#ff4444' },
+  // ── Layer 4: tiny distant flakes (depth / parallax feel) ──
+  { left: '9%',  size: 5,  delay: '1.2s',  dur: '15s', drift: '20px',  opacity: 0.14, color: '#ffffff' },
+  { left: '25%', size: 4,  delay: '3.7s',  dur: '16s', drift: '-30px', opacity: 0.12, color: '#ffffff' },
+  { left: '40%', size: 5,  delay: '7.2s',  dur: '14s', drift: '40px',  opacity: 0.14, color: '#ffffff' },
+  { left: '55%', size: 4,  delay: '0.9s',  dur: '15s', drift: '-15px', opacity: 0.12, color: '#ffffff' },
+  { left: '70%', size: 5,  delay: '5.1s',  dur: '16s', drift: '30px',  opacity: 0.14, color: '#ffffff' },
+  { left: '84%', size: 4,  delay: '2.4s',  dur: '14s', drift: '-45px', opacity: 0.12, color: '#ffffff' },
 ]
 
 function ProductCard({ product, index }: { product: SectionProduct; index: number }) {
@@ -57,13 +80,14 @@ function ProductCard({ product, index }: { product: SectionProduct; index: numbe
         className="group relative flex flex-col cursor-pointer"
         style={{
           background: 'linear-gradient(145deg, #111111 0%, #0d0808 100%)',
-          border: '1px solid rgba(140,26,26,0.2)',
+          border: '1px solid rgba(140,26,26,0.35)',
+          borderLeft: '3px solid rgba(140,26,26,0.5)',
           transition: 'border-color 0.5s ease, box-shadow 0.5s ease',
-          boxShadow: '0 4px 30px rgba(0,0,0,0.5)',
+          boxShadow: '0 4px 30px rgba(0,0,0,0.5), inset 0 0 30px rgba(140,26,26,0.03)',
         }}
         whileHover={{
-          borderColor: 'rgba(140,26,26,0.5)',
-          boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(140,26,26,0.12)',
+          borderColor: 'rgba(140,26,26,0.7)',
+          boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 50px rgba(140,26,26,0.2), inset 0 0 40px rgba(140,26,26,0.06)',
         }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
@@ -201,7 +225,7 @@ function ProductCard({ product, index }: { product: SectionProduct; index: numbe
         </div>
 
         {/* Product info */}
-        <div className="p-6 flex flex-col gap-1 flex-1">
+        <div className="p-6 flex flex-col gap-1 flex-1" style={{ borderTop: '1px solid rgba(140,26,26,0.25)', background: 'linear-gradient(to bottom, rgba(140,26,26,0.04) 0%, transparent 40%)' }}>
           {product.category && (
             <span style={{
               fontFamily: 'var(--font-body, Inter, sans-serif)',
@@ -297,11 +321,12 @@ export default function HolidayArrivals({ products }: HolidayArrivalsProps) {
             left: s.left,
             top: '-20px',
             fontSize: s.size,
-            color: '#ffffff',
+            color: s.color,
             opacity: s.opacity,
             '--snow-drift': s.drift,
             animation: `sg-snowfall ${s.dur} linear infinite ${s.delay}`,
             lineHeight: 1,
+            textShadow: s.color !== '#ffffff' ? `0 0 ${s.size}px ${s.color}` : 'none',
           } as React.CSSProperties}
         >
           ❄
@@ -323,15 +348,24 @@ export default function HolidayArrivals({ products }: HolidayArrivalsProps) {
         />
       </div>
 
-      {/* ── Crimson corner glows ── */}
-      <div className="absolute z-[1] pointer-events-none" style={{ top: '-10%', left: '-5%', width: '50%', height: '70%', background: 'radial-gradient(ellipse at top left, rgba(140,26,26,0.12) 0%, transparent 65%)', filter: 'blur(80px)', animation: 'sg-crimson-pulse 7s ease-in-out infinite' }} />
-      <div className="absolute z-[1] pointer-events-none" style={{ bottom: '-10%', right: '-5%', width: '45%', height: '60%', background: 'radial-gradient(ellipse at bottom right, rgba(140,26,26,0.1) 0%, transparent 65%)', filter: 'blur(80px)', animation: 'sg-crimson-pulse 9s ease-in-out infinite 3s' }} />
-      <div className="absolute z-[1] pointer-events-none" style={{ top: '30%', right: '10%', width: '30%', height: '40%', background: 'radial-gradient(ellipse at center, rgba(201,168,76,0.03) 0%, transparent 70%)', filter: 'blur(60px)' }} />
+      {/* ── Crimson glows — intensified ── */}
+      <div className="absolute z-[1] pointer-events-none" style={{ top: '-10%', left: '-5%', width: '55%', height: '75%', background: 'radial-gradient(ellipse at top left, rgba(140,26,26,0.22) 0%, transparent 60%)', filter: 'blur(70px)', animation: 'sg-crimson-pulse 7s ease-in-out infinite' }} />
+      <div className="absolute z-[1] pointer-events-none" style={{ bottom: '-10%', right: '-5%', width: '50%', height: '65%', background: 'radial-gradient(ellipse at bottom right, rgba(140,26,26,0.2) 0%, transparent 60%)', filter: 'blur(70px)', animation: 'sg-crimson-pulse 9s ease-in-out infinite 3s' }} />
+      <div className="absolute z-[1] pointer-events-none" style={{ top: '20%', left: '25%', width: '50%', height: '60%', background: 'radial-gradient(ellipse at center, rgba(140,26,26,0.1) 0%, transparent 60%)', filter: 'blur(90px)', animation: 'sg-crimson-pulse 11s ease-in-out infinite 5s' }} />
+      <div className="absolute z-[1] pointer-events-none" style={{ top: '0%', right: '15%', width: '35%', height: '50%', background: 'radial-gradient(ellipse at top, rgba(140,26,26,0.14) 0%, transparent 65%)', filter: 'blur(60px)', animation: 'sg-crimson-pulse 6s ease-in-out infinite 1s' }} />
+      <div className="absolute z-[1] pointer-events-none" style={{ bottom: '0%', left: '20%', width: '40%', height: '45%', background: 'radial-gradient(ellipse at bottom, rgba(140,26,26,0.12) 0%, transparent 65%)', filter: 'blur(80px)', animation: 'sg-crimson-pulse 8s ease-in-out infinite 4s' }} />
+      {/* Gold accent glow */}
+      <div className="absolute z-[1] pointer-events-none" style={{ top: '30%', right: '10%', width: '30%', height: '40%', background: 'radial-gradient(ellipse at center, rgba(201,168,76,0.05) 0%, transparent 70%)', filter: 'blur(60px)' }} />
 
-      {/* ── Top accent line ── */}
-      <div className="absolute top-0 left-0 right-0 h-px z-[3]" style={{ background: 'linear-gradient(to right, transparent, rgba(140,26,26,0.5), rgba(201,168,76,0.4), rgba(140,26,26,0.5), transparent)' }} />
-      {/* ── Bottom accent line ── */}
-      <div className="absolute bottom-0 left-0 right-0 h-px z-[3]" style={{ background: 'linear-gradient(to right, transparent, rgba(201,168,76,0.2), transparent)' }} />
+      {/* ── Top accent lines (doubled for more weight) ── */}
+      <div className="absolute top-0 left-0 right-0 z-[3]" style={{ height: '2px', background: 'linear-gradient(to right, transparent, rgba(140,26,26,0.7), rgba(201,168,76,0.5), rgba(140,26,26,0.7), transparent)' }} />
+      <div className="absolute top-[2px] left-0 right-0 z-[3]" style={{ height: '1px', background: 'linear-gradient(to right, transparent, rgba(140,26,26,0.25), transparent)' }} />
+      {/* ── Bottom accent lines ── */}
+      <div className="absolute bottom-0 left-0 right-0 z-[3]" style={{ height: '2px', background: 'linear-gradient(to right, transparent, rgba(140,26,26,0.5), rgba(201,168,76,0.3), rgba(140,26,26,0.5), transparent)' }} />
+      {/* ── Left crimson edge bar ── */}
+      <div className="absolute left-0 top-0 bottom-0 z-[3]" style={{ width: '3px', background: 'linear-gradient(to bottom, transparent, rgba(140,26,26,0.4) 30%, rgba(140,26,26,0.4) 70%, transparent)' }} />
+      {/* ── Right crimson edge bar ── */}
+      <div className="absolute right-0 top-0 bottom-0 z-[3]" style={{ width: '3px', background: 'linear-gradient(to bottom, transparent, rgba(140,26,26,0.3) 30%, rgba(140,26,26,0.3) 70%, transparent)' }} />
 
       {/* ── Frost texture overlay ── */}
       <div className="absolute inset-0 z-[2] pointer-events-none" style={{ opacity: 0.015, backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.8) 2px, rgba(255,255,255,0.8) 3px)', backgroundSize: '100% 4px' }} />
@@ -348,8 +382,9 @@ export default function HolidayArrivals({ products }: HolidayArrivalsProps) {
               fontSize: '0.6rem',
               letterSpacing: '0.45em',
               textTransform: 'uppercase',
-              color: '#8C1A1A',
+              color: '#c94444',
               fontWeight: 600,
+              textShadow: '0 0 20px rgba(140,26,26,0.6)',
             }}>
               JUST DROPPED &nbsp;·&nbsp; HOLIDAY 2025
             </span>
