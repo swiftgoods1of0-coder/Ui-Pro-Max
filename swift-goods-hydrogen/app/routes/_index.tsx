@@ -5,6 +5,7 @@ import { lazy, Suspense } from 'react'
 import AnnouncementBar from '@/components/ui/AnnouncementBar'
 import Navigation from '@/components/ui/Navigation'
 import HeroSection from '@/components/sections/HeroSection'
+import HolidayArrivals from '@/components/sections/HolidayArrivals'
 import FeaturedProducts from '@/components/sections/FeaturedProducts'
 import Footer from '@/components/ui/Footer'
 import { getProducts, getCollections } from '@/lib/shopify.server'
@@ -70,6 +71,17 @@ function isExcluded(p: any): boolean {
   )
 }
 
+function isVestOrJacket(p: any): boolean {
+  const type   = (p.productType ?? '').toLowerCase()
+  const handle = (p.handle ?? '').toLowerCase()
+  const title  = (p.title ?? '').toLowerCase()
+  return (
+    type.includes('vest') || type.includes('jacket') ||
+    handle.includes('vest') || handle.includes('jacket') ||
+    title.includes('vest') || title.includes('jacket')
+  )
+}
+
 export async function loader({ context }: LoaderFunctionArgs) {
   const { storefront } = context
   const [allProducts, womensRaw, shopifyCollections] = await Promise.all([
@@ -83,7 +95,17 @@ export async function loader({ context }: LoaderFunctionArgs) {
     .map(adaptProduct)
     .filter((p: SectionProduct) => parseFloat(p.price) > 0)
 
-  const featured = adaptedProducts.slice(0, 8)
+  // Pull vests & jackets for the holiday arrivals spotlight — pin to top of main grid too
+  const vestsJackets = allProducts
+    .filter((p: any) => p.availableForSale && isVestOrJacket(p))
+    .map(adaptProduct)
+    .filter((p: SectionProduct) => parseFloat(p.price) > 0)
+
+  // Pin vests/jackets first in the featured grid so they always appear
+  const vjHandles = new Set(vestsJackets.map((p: SectionProduct) => p.handle))
+  const restAdapted = adaptedProducts.filter((p: SectionProduct) => !vjHandles.has(p.handle))
+  const prioritized = [...vestsJackets, ...restAdapted]
+  const featured = prioritized.slice(0, 8)
 
   const womensProducts = womensRaw
     .filter((p: any) => p.availableForSale)
@@ -113,17 +135,18 @@ export async function loader({ context }: LoaderFunctionArgs) {
       image: c.image?.url ?? null,
     }))
 
-  return json({ adaptedProducts, featured, womensProducts, lookbookCollections })
+  return json({ adaptedProducts, featured, vestsJackets, womensProducts, lookbookCollections })
 }
 
 export default function Index() {
-  const { adaptedProducts, featured, womensProducts, lookbookCollections } = useLoaderData<typeof loader>()
+  const { adaptedProducts, featured, vestsJackets, womensProducts, lookbookCollections } = useLoaderData<typeof loader>()
 
   return (
     <main style={{ background: '#F8F6F1' }} className="min-h-screen overflow-x-hidden">
       <AnnouncementBar />
       <Navigation />
       <HeroSection />
+      <HolidayArrivals products={vestsJackets as SectionProduct[]} />
 
       <Suspense fallback={null}>
         <FeaturedProducts products={featured as SectionProduct[]} />
