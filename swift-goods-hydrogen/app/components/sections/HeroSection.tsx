@@ -250,8 +250,8 @@ export default function HeroSection() {
       </div>
 
       {/* ── Content layer: CTAs pinned to bottom ── */}
-      <div className="absolute inset-0 z-10 flex flex-col items-end justify-end px-6 pb-10">
-        <div className="text-center max-w-5xl mx-auto w-full">
+      <div className="absolute inset-0 z-10 flex flex-col items-center justify-end">
+        <div className="text-center w-full">
 
           {/* Brand label — hidden: image has built-in Swift Goods branding */}
           <div
@@ -289,14 +289,7 @@ export default function HeroSection() {
           {/* Headline — hidden: image has "HOLIDAY SPECIAL" built in */}
           <h1
             ref={headingRef}
-            className="leading-none uppercase select-none mb-8"
             style={{ display: 'none' }}
-            style={{
-              fontFamily: 'var(--font-impact, "Bebas Neue", sans-serif)',
-              fontSize: 'clamp(2.6rem, 11vw, 10rem)',
-              letterSpacing: '0.08em',
-              perspective: '800px',
-            }}
           >
             <div className="block" style={{ color: '#ffffff', textShadow: '0 4px 60px rgba(0,0,0,0.5), 0 0 120px rgba(0,0,0,0.3)' }}>
               {'THE HOLIDAY'.split('').map((char, i) => (
@@ -331,18 +324,7 @@ export default function HeroSection() {
           </h1>
 
           {/* Subtitle — hidden */}
-          <p
-            ref={subtitleRef}
-            className="opacity-0 mb-14 max-w-lg mx-auto leading-relaxed"
-            style={{ display: 'none' }}
-            style={{
-              fontFamily: 'var(--font-display, "Cormorant Garamond", serif)',
-              fontSize: 'clamp(1.05rem, 2vw, 1.4rem)',
-              fontStyle: 'italic',
-              color: '#888888',
-              letterSpacing: '0.04em',
-            }}
-          >
+          <p ref={subtitleRef} style={{ display: 'none' }}>
             Refined for the season. Gift the standard. The Holiday Collection is here.
           </p>
 
@@ -366,7 +348,11 @@ export default function HeroSection() {
           {/* CTA buttons */}
           <div
             ref={ctasRef}
-            className="opacity-0 flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            style={{
+              padding: '1rem 1.5rem 1.5rem',
+              background: 'linear-gradient(to top, rgba(5,5,5,0.7) 0%, transparent 100%)',
+            }}
           >
             <MagneticElement strength={0.25} radius={150}>
               <LuxuryButton variant="primary" href="/collections/the-fall-collection">
