@@ -112,7 +112,7 @@ export default function HeroSection() {
       {/* ── Background: Holiday Special ── */}
       <div ref={bgImageRef} className="absolute inset-0 z-0">
         <img
-          src="/brand/sg-holiday-special.png"
+          src="/brand/sg-holiday-special.jpg"
           alt="Swift Goods — Holiday Special"
           fetchPriority="high"
           decoding="async"
