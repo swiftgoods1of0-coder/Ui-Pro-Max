@@ -36,7 +36,7 @@ jobs:
         working-directory: ./swift-goods-hydrogen
         run: npm install --legacy-peer-deps
 
-      - name: Build and Publish to Oxygen
+      - name: Build and Deploy to Oxygen
         working-directory: ./swift-goods-hydrogen
         run: npx shopify hydrogen deploy --force
         env:
