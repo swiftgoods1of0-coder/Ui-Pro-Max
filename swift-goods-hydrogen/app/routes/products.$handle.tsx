@@ -162,13 +162,26 @@ export default function ProductPage() {
                 </label>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   {option.values.map((value: string) => {
-                    const matchingVariant = product.variants.nodes.find((v: ShopifyVariant) =>
-                      v.selectedOptions.some((o: any) => o.name === option.name && o.value === value)
-                    )
+                    // Try to find a variant matching ALL currently selected options + this new value
+                    const matchingVariant =
+                      product.variants.nodes.find((v: ShopifyVariant) =>
+                        v.selectedOptions.every((o: any) => {
+                          if (o.name === option.name) return o.value === value
+                          const sel = selectedVariant?.selectedOptions.find((s: any) => s.name === o.name)
+                          return sel ? o.value === sel.value : true
+                        })
+                      ) ??
+                      product.variants.nodes.find((v: ShopifyVariant) =>
+                        v.selectedOptions.some((o: any) => o.name === option.name && o.value === value)
+                      )
                     const isSelected = selectedVariant?.selectedOptions.some(
                       (o: any) => o.name === option.name && o.value === value
                     )
-                    const available = (matchingVariant as ShopifyVariant)?.availableForSale ?? false
+                    // Available if ANY variant with this option value is in stock
+                    const available = product.variants.nodes.some((v: ShopifyVariant) =>
+                      v.selectedOptions.some((o: any) => o.name === option.name && o.value === value) &&
+                      v.availableForSale
+                    )
 
                     return (
                       <button
